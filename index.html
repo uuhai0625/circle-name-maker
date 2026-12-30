@@ -197,7 +197,7 @@
     </div>
     <div class="status" id="favSt" role="status"></div>
     <div class="no-print" id="favShareRow" hidden style="margin:.75rem 0 0;"><button type="button" class="btn small" id="favShareBtn" style="min-height:44px;">残した候補をXで相談する(新しいタブで投稿画面が開きます)</button><span class="hint">押すとXの投稿画面を開き、最初の3件とこのページのURLをXに渡します。公開は投稿したときだけです。</span></div>
-    <p class="hint no-print" style="margin:.75rem 0 0;">名前が決まったら → <a href="#next-steps" style="display:inline-block;padding:.4rem 0">次にやること(サークルカット・本づくりのツール)</a></p>
+    <p class="hint no-print" style="margin:.75rem 0 0;">名前が決まったら → <a href="https://uuhai0625.github.io/circle-cut-maker/" target="_blank" rel="noopener" data-next="circle-cut-maker-top" style="display:inline-block;padding:.75rem 0">サークルカットを作る(無料・新しいタブ)</a> / <a href="#next-steps" style="display:inline-block;padding:.75rem 0">ほかの本づくりツール</a></p>
   </section>
 
   <section class="card" id="logo-card">
@@ -348,7 +348,7 @@
     (function () { window.dataLayer.push(arguments); })("event", name, params || {});
   }
   var $ = function (id) { return document.getElementById(id); };
-  document.addEventListener("click", function (e) { var a = e.target && e.target.closest ? e.target.closest("#next-steps a[data-next]") : null; if (a) track("next_tool_click", { target: a.getAttribute("data-next") }); });
+  document.addEventListener("click", function (e) { var a = e.target && e.target.closest ? e.target.closest("a[data-next]") : null; if (a) track("next_tool_click", { target: a.getAttribute("data-next") }); });
   function setSt(id, msg, err) { var e = $(id); if (!e) return; e.textContent = msg; e.classList.toggle("err", !!err); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function W(w, r, o) { var x = { w: w, r: r == null ? w : r }; if (o) for (var k in o) x[k] = o[k]; return x; }
